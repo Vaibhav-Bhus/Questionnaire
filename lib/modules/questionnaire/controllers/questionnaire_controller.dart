@@ -1,21 +1,25 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/firebase_constants.dart';
+import '../../../core/repositories/repository_interfaces.dart';
 import '../../../core/utils/snackbar_util.dart';
 import '../../../data/local/local_submission.dart';
 import '../../../data/models/questionnaire_model.dart';
-import '../../../data/models/submission_model.dart';
 import '../../../services/auth_service.dart';
-import '../../../services/local_storage_service.dart';
 import '../../../services/location_service.dart';
-import '../../../services/network_service.dart';
 import '../../home/controllers/home_controller.dart';
 
-/// Business logic for an active or previously-submitted [QuestionnaireModel].
+/// Business logic for answering and submitting a questionnaire.
+///
+/// Refactored to depend on [IQuestionnaireRepository] (DIP).
 class QuestionnaireController extends GetxController {
+  final IQuestionnaireRepository _questionnaireRepo;
+
+  QuestionnaireController({IQuestionnaireRepository? questionnaireRepo})
+    : _questionnaireRepo =
+          questionnaireRepo ?? Get.find<IQuestionnaireRepository>();
+
   late final QuestionnaireModel questionnaire;
   final RxBool isAlreadySubmitted = false.obs;
   final RxMap<String, String> selectedAnswers = <String, String>{}.obs;
@@ -30,8 +34,7 @@ class QuestionnaireController extends GetxController {
 
     if (isAlreadySubmitted.value) {
       final String uid = Get.find<AuthService>().currentUid;
-      final previous = Get.find<LocalStorageService>()
-          .getSubmissionForQuestionnaire(uid, questionnaire.id);
+      final previous = _questionnaireRepo.getSubmission(uid, questionnaire.id);
       if (previous != null) {
         selectedAnswers.addAll(previous.answers);
       }
@@ -55,15 +58,6 @@ class QuestionnaireController extends GetxController {
       return;
     }
 
-    final bool online = await Get.find<NetworkService>().isConnected;
-    if (!online) {
-      SnackbarUtil.showWarning(
-        title: AppStrings.noInternetTitle,
-        message: AppStrings.noInternetMessage,
-      );
-      return;
-    }
-
     isSubmitting.value = true;
 
     try {
@@ -77,34 +71,19 @@ class QuestionnaireController extends GetxController {
       final DateTime now = DateTime.now();
       final String uid = Get.find<AuthService>().currentUid;
 
-      final submission = SubmissionModel(
+      final localSubmission = LocalSubmission(
         id: submissionId,
-        userUid: uid,
+        userId: uid,
         questionnaireId: questionnaire.id,
         questionnaireTitle: questionnaire.title,
-        answers: selectedAnswers,
+        submittedAt: now.toIso8601String(),
         latitude: lat,
         longitude: lng,
-        submittedAt: now,
+        answers: Map<String, String>.from(selectedAnswers),
       );
 
-      await FirebaseFirestore.instance
-          .collection(FirebaseConstants.submissionsCollection)
-          .doc(submissionId)
-          .set(submission.toMap());
-
-      await Get.find<LocalStorageService>().saveSubmission(
-        LocalSubmission(
-          id: submissionId,
-          userId: uid,
-          questionnaireId: questionnaire.id,
-          questionnaireTitle: questionnaire.title,
-          submittedAt: now.toIso8601String(),
-          latitude: lat,
-          longitude: lng,
-          answers: Map<String, String>.from(selectedAnswers),
-        ),
-      );
+      // Delegate all persistence to Repository
+      await _questionnaireRepo.submitQuestionnaire(localSubmission);
 
       Get.find<HomeController>().refreshSubmittedIds();
       isAlreadySubmitted.value = true;

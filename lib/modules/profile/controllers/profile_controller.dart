@@ -1,18 +1,21 @@
 import 'package:get/get.dart';
 
+import '../../../core/repositories/repository_interfaces.dart';
 import '../../../core/utils/snackbar_util.dart';
 import '../../../data/local/local_submission.dart';
 import '../../../services/auth_service.dart';
-import '../../../services/local_storage_service.dart';
 
-/// Business logic controller for compiling historical [LocalSubmission] entries.
+/// Controller for the user profile and historical submissions.
 ///
-/// Reads from Hive offline storage, filtered by the current [userId].
+/// Refactored to depend on [IQuestionnaireRepository] (DIP).
 class ProfileController extends GetxController {
-  /// Reactive list of all previously submitted questionnaire snapshots.
-  final RxList<LocalSubmission> submissions = <LocalSubmission>[].obs;
+  final IQuestionnaireRepository _questionnaireRepo;
 
-  /// True while submissions are being read from local storage.
+  ProfileController({IQuestionnaireRepository? questionnaireRepo})
+    : _questionnaireRepo =
+          questionnaireRepo ?? Get.find<IQuestionnaireRepository>();
+
+  final RxList<LocalSubmission> submissions = <LocalSubmission>[].obs;
   final RxBool isLoading = true.obs;
 
   @override
@@ -21,12 +24,11 @@ class ProfileController extends GetxController {
     fetchSubmissions();
   }
 
-  /// Reads all [LocalSubmission] entries from Hive for the current user.
   void fetchSubmissions() {
     isLoading.value = true;
     try {
       final String uid = Get.find<AuthService>().currentUid;
-      submissions.value = Get.find<LocalStorageService>().getSubmissions(uid);
+      submissions.value = _questionnaireRepo.getSubmissionHistory(uid);
     } catch (e) {
       SnackbarUtil.showError(message: 'Failed to load history: $e');
     } finally {

@@ -6,8 +6,11 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'core/constants/app_colors.dart';
 import 'core/constants/app_strings.dart';
+import 'core/repositories/repository_interfaces.dart';
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
+import 'data/repositories/auth_repository.dart';
+import 'data/repositories/questionnaire_repository.dart';
 import 'services/auth_service.dart';
 import 'services/local_storage_service.dart';
 import 'services/location_service.dart';
@@ -38,6 +41,10 @@ void main() async {
   Get.put(LocationService(), permanent: true);
   Get.put(NetworkService(), permanent: true);
   Get.put(SeederService(), permanent: true);
+
+  // Inject Repositories (SOLID - Depend on Abstractions)
+  Get.put<IAuthRepository>(AuthRepository(), permanent: true);
+  Get.put<IQuestionnaireRepository>(QuestionnaireRepository(), permanent: true);
 
   // Read instantaneous cache user instance to skip login screen if possible.
   final String initialRoute = FirebaseAuth.instance.currentUser != null

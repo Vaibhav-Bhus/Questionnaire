@@ -1,19 +1,21 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/firebase_constants.dart';
+import '../../../core/repositories/repository_interfaces.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/utils/snackbar_util.dart';
 import '../../../data/models/user_model.dart';
 
-/// Controller handling the Business Logic for Authentication.
+/// Controller handling UI state and flow for Authentication.
 ///
-/// Interacts directly with [FirebaseAuth] and [FirebaseFirestore].
-/// Maintains the loading state and executes UI navigation / alerts.
+/// Refactored to depend on [IAuthRepository] (DIP).
 class AuthController extends GetxController {
+  final IAuthRepository _authRepo;
+
+  AuthController({IAuthRepository? authRepo})
+    : _authRepo = authRepo ?? Get.find<IAuthRepository>();
+
   // Form Keys for UI Validation
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
   final GlobalKey<FormState> registerFormKey = GlobalKey<FormState>();
@@ -24,28 +26,25 @@ class AuthController extends GetxController {
   final TextEditingController confirmPasswordController =
       TextEditingController();
 
-  // Firebase Instances
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-
   // Reactive Loading State
   final RxBool isLoading = false.obs;
 
-  /// Attempts to sign the user in with Firebase Authentication.
-  /// Validates the form state first. Shows Snackbars on success or failure.
+  /// Attempts to sign the user in.
   Future<void> login() async {
     if (loginFormKey.currentState?.validate() ?? false) {
       isLoading.value = true;
       try {
-        await _auth.signInWithEmailAndPassword(
-          email: emailController.text.trim(),
-          password: passwordController.text,
+        await _authRepo.signIn(
+          emailController.text.trim(),
+          passwordController.text,
         );
+
+        // Dismiss keyboard to prevent "TextEditingController used after disposed" race condition
+        FocusManager.instance.primaryFocus?.unfocus();
+
         Get.offAllNamed(Routes.home);
-      } on FirebaseAuthException catch (e) {
-        _showErrorSnackbar(e.message ?? AppStrings.error);
       } catch (e) {
-        _showErrorSnackbar(AppStrings.error);
+        _showErrorSnackbar(e.toString());
       } finally {
         if (!isClosed) {
           isLoading.value = false;
@@ -54,8 +53,7 @@ class AuthController extends GetxController {
     }
   }
 
-  /// Registers a new user with Firebase Auth.
-  /// If successful, persists default user metadata into Firestore utilizing the UID as the Document ID.
+  /// Registers a new user.
   Future<void> register() async {
     if (registerFormKey.currentState?.validate() ?? false) {
       if (passwordController.text != confirmPasswordController.text) {
@@ -65,41 +63,33 @@ class AuthController extends GetxController {
 
       isLoading.value = true;
       try {
-        final UserCredential userCredential = await _auth
-            .createUserWithEmailAndPassword(
-              email: emailController.text.trim(),
-              password: passwordController.text,
-            );
+        final String email = emailController.text.trim();
+        final String password = passwordController.text;
 
-        final User? user = userCredential.user;
-        if (user != null) {
-          final UserModel userModel = UserModel(
-            id: user.uid,
-            email: user.email ?? '',
-          );
+        await _authRepo.signUp(
+          email,
+          password,
+          UserModel(id: '', email: email), // ID handled by repo
+        );
 
-          await _firestore
-              .collection(FirebaseConstants.usersCollection)
-              .doc(user.uid)
-              .set(userModel.toMap());
+        SnackbarUtil.showSuccess(message: AppStrings.success);
 
-          SnackbarUtil.showSuccess(message: AppStrings.success);
+        // Explicitly sign out to satisfy the redirect-to-login requirement
+        await _authRepo.signOut();
 
-          // After registration, Firebase automatically signs in the user.
-          // Since we want to redirect to the Login screen (task requirement),
-          // we must explicitly sign out to prevent auto-login on restart.
-          await _auth.signOut();
+        // Safe cleanup of fields before returning to login
+        emailController.clear();
+        passwordController.clear();
+        confirmPasswordController.clear();
 
-          // Task requirement: on register success → navigate to Login screen.
-          Get.offAllNamed(Routes.login);
-        }
-      } on FirebaseAuthException catch (e) {
-        _showErrorSnackbar(e.message ?? AppStrings.error);
+        // Dismiss keyboard
+        FocusManager.instance.primaryFocus?.unfocus();
+
+        // Use back to return to the existing LoginScreen instance, avoiding key duplication
+        Get.back();
       } catch (e) {
-        _showErrorSnackbar(AppStrings.error);
+        _showErrorSnackbar(e.toString());
       } finally {
-        // If we navigated away, the controller might already be disposing.
-        // Rx variables are safe, but it's good practice to guard.
         if (!isClosed) {
           isLoading.value = false;
         }
@@ -107,15 +97,15 @@ class AuthController extends GetxController {
     }
   }
 
-  /// Private helper method to handle recurring error snackbar visuals.
   void _showErrorSnackbar(String message) {
-    SnackbarUtil.showError(message: message);
+    // Strip Firebase prefix if present for cleaner UI
+    final cleanMessage = message.contains(']')
+        ? message.split(']').last.trim()
+        : message;
+    SnackbarUtil.showError(message: cleanMessage);
   }
 
-  /// Routes the user to the Registration form screen.
-  void navigateToRegister() {
-    Get.toNamed(Routes.register);
-  }
+  void navigateToRegister() => Get.toNamed(Routes.register);
 
   @override
   void onClose() {

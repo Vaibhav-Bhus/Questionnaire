@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "719789242507",
+    "project_id": "questionnaire-d1b23",
+    "storage_bucket": "questionnaire-d1b23.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:719789242507:android:281813201aaa80de17fc8e",
+        "android_client_info": {
+          "package_name": "com.example.questionnaire"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWwhhORU961CxE5lR-E68akYom-_i-KCw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

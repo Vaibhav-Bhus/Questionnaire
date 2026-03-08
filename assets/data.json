@@ -1,0 +1,287 @@
+[
+  {
+    "id": "q_flutter_basics",
+    "title": "Flutter Basics",
+    "description": "Test your basic knowledge of the Flutter framework.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What language is Flutter written in?",
+        "options": [
+          { "id": "o1", "text": "Java" },
+          { "id": "o2", "text": "Dart" },
+          { "id": "o3", "text": "Kotlin" },
+          { "id": "o4", "text": "Swift" }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "Who developed Flutter?",
+        "options": [
+          { "id": "o1", "text": "Facebook" },
+          { "id": "o2", "text": "Microsoft" },
+          { "id": "o3", "text": "Google" },
+          { "id": "o4", "text": "Apple" }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "Which widget builds a flexible horizontal layout?",
+        "options": [
+          { "id": "o1", "text": "Row" },
+          { "id": "o2", "text": "Column" },
+          { "id": "o3", "text": "Stack" },
+          { "id": "o4", "text": "Container" }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "How do you manage local state in a StatefulWidget?",
+        "options": [
+          { "id": "o1", "text": "setState()" },
+          { "id": "o2", "text": "updateState()" },
+          { "id": "o3", "text": "changeState()" },
+          { "id": "o4", "text": "refreshState()" }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "Which file defines Flutter project dependencies?",
+        "options": [
+          { "id": "o1", "text": "build.gradle" },
+          { "id": "o2", "text": "pubspec.yaml" },
+          { "id": "o3", "text": "package.json" },
+          { "id": "o4", "text": "Info.plist" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q_general_knowledge",
+    "title": "General Knowledge",
+    "description": "A quick general knowledge test.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is the capital of France?",
+        "options": [
+          { "id": "o1", "text": "Berlin" },
+          { "id": "o2", "text": "Madrid" },
+          { "id": "o3", "text": "Paris" },
+          { "id": "o4", "text": "Rome" }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "Which planet is known as the Red Planet?",
+        "options": [
+          { "id": "o1", "text": "Earth" },
+          { "id": "o2", "text": "Mars" },
+          { "id": "o3", "text": "Jupiter" },
+          { "id": "o4", "text": "Venus" }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "What is the largest ocean on Earth?",
+        "options": [
+          { "id": "o1", "text": "Atlantic Ocean" },
+          { "id": "o2", "text": "Indian Ocean" },
+          { "id": "o3", "text": "Arctic Ocean" },
+          { "id": "o4", "text": "Pacific Ocean" }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "Who wrote 'Hamlet'?",
+        "options": [
+          { "id": "o1", "text": "Charles Dickens" },
+          { "id": "o2", "text": "William Shakespeare" },
+          { "id": "o3", "text": "Jane Austen" },
+          { "id": "o4", "text": "Mark Twain" }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "What is the chemical symbol for gold?",
+        "options": [
+          { "id": "o1", "text": "Au" },
+          { "id": "o2", "text": "Ag" },
+          { "id": "o3", "text": "Fe" },
+          { "id": "o4", "text": "Pb" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q_dart_programming",
+    "title": "Dart Programming",
+    "description": "Test your Dart language knowledge.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which keyword makes a variable not reassignable in Dart?",
+        "options": [
+          { "id": "o1", "text": "var" },
+          { "id": "o2", "text": "final" },
+          { "id": "o3", "text": "dynamic" },
+          { "id": "o4", "text": "static" }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "What does the 'async' keyword do in Dart?",
+        "options": [
+          { "id": "o1", "text": "Runs code synchronously" },
+          { "id": "o2", "text": "Marks a function as returning a Future" },
+          { "id": "o3", "text": "Pauses execution permanently" },
+          { "id": "o4", "text": "Cancels a function call" }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "What is the output of: print(5 ~/ 2)?",
+        "options": [
+          { "id": "o1", "text": "2.5" },
+          { "id": "o2", "text": "3" },
+          { "id": "o3", "text": "2" },
+          { "id": "o4", "text": "1" }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "Which collection type stores unique values in Dart?",
+        "options": [
+          { "id": "o1", "text": "List" },
+          { "id": "o2", "text": "Map" },
+          { "id": "o3", "text": "Set" },
+          { "id": "o4", "text": "Queue" }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "What does 'late' keyword mean in Dart?",
+        "options": [
+          { "id": "o1", "text": "Variable initialised at compile time" },
+          { "id": "o2", "text": "Variable initialised lazily after declaration" },
+          { "id": "o3", "text": "Non-nullable constant" },
+          { "id": "o4", "text": "Delayed function call" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q_firebase_fundamentals",
+    "title": "Firebase Fundamentals",
+    "description": "Assess your Firebase knowledge.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What type of database is Firestore?",
+        "options": [
+          { "id": "o1", "text": "Relational" },
+          { "id": "o2", "text": "Graph" },
+          { "id": "o3", "text": "Document-based NoSQL" },
+          { "id": "o4", "text": "Column-family" }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "How is data organised in Firestore?",
+        "options": [
+          { "id": "o1", "text": "Tables and Rows" },
+          { "id": "o2", "text": "Collections and Documents" },
+          { "id": "o3", "text": "Buckets and Objects" },
+          { "id": "o4", "text": "Graphs and Nodes" }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "Which Firebase service handles user authentication?",
+        "options": [
+          { "id": "o1", "text": "Firestore" },
+          { "id": "o2", "text": "Firebase Auth" },
+          { "id": "o3", "text": "Firebase Storage" },
+          { "id": "o4", "text": "Firebase Hosting" }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "How do you listen to real-time updates in Firestore?",
+        "options": [
+          { "id": "o1", "text": ".get()" },
+          { "id": "o2", "text": ".fetch()" },
+          { "id": "o3", "text": ".snapshots()" },
+          { "id": "o4", "text": ".read()" }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "What is the maximum document size in Firestore?",
+        "options": [
+          { "id": "o1", "text": "500 KB" },
+          { "id": "o2", "text": "1 MB" },
+          { "id": "o3", "text": "5 MB" },
+          { "id": "o4", "text": "10 MB" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q_mobile_ux",
+    "title": "Mobile UX Design",
+    "description": "Test your mobile UX knowledge.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What does UX stand for?",
+        "options": [
+          { "id": "o1", "text": "User Execution" },
+          { "id": "o2", "text": "User Experience" },
+          { "id": "o3", "text": "Universal Exchange" },
+          { "id": "o4", "text": "Unified Extension" }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "What is the minimum recommended touch target size for mobile?",
+        "options": [
+          { "id": "o1", "text": "24x24 dp" },
+          { "id": "o2", "text": "32x32 dp" },
+          { "id": "o3", "text": "44x44 dp" },
+          { "id": "o4", "text": "64x64 dp" }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "Which principle refers to placing important elements within easy thumb reach?",
+        "options": [
+          { "id": "o1", "text": "Fitts's Law" },
+          { "id": "o2", "text": "Thumb Zone Design" },
+          { "id": "o3", "text": "Hick's Law" },
+          { "id": "o4", "text": "Miller's Law" }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "What does 'affordance' mean in UX design?",
+        "options": [
+          { "id": "o1", "text": "How much an app costs" },
+          { "id": "o2", "text": "A visual cue that suggests how to interact" },
+          { "id": "o3", "text": "The speed of an animation" },
+          { "id": "o4", "text": "A type of gesture recogniser" }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "Which colour contrast ratio is WCAG AA compliant for normal text?",
+        "options": [
+          { "id": "o1", "text": "2:1" },
+          { "id": "o2", "text": "3:1" },
+          { "id": "o3", "text": "4.5:1" },
+          { "id": "o4", "text": "7:1" }
+        ]
+      }
+    ]
+  }
+]

@@ -28,7 +28,7 @@ class LocationService extends GetxService {
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.medium,
         ),
-      );
+      ).timeout(const Duration(seconds: 10));
     } catch (e) {
       return null;
     }

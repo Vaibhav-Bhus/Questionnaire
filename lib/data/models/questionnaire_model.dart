@@ -28,7 +28,10 @@ class QuestionnaireModel {
       description: json['description'] as String,
       questions:
           (json['questions'] as List<dynamic>?)
-              ?.map((e) => QuestionModel.fromJson(e as Map<String, dynamic>))
+              ?.map(
+                (e) =>
+                    QuestionModel.fromJson(Map<String, dynamic>.from(e as Map)),
+              )
               .toList() ??
           [],
     );
@@ -54,7 +57,10 @@ class QuestionModel {
       text: json['text'] as String,
       options:
           (json['options'] as List<dynamic>?)
-              ?.map((e) => OptionModel.fromJson(e as Map<String, dynamic>))
+              ?.map(
+                (e) =>
+                    OptionModel.fromJson(Map<String, dynamic>.from(e as Map)),
+              )
               .toList() ??
           [],
     );
